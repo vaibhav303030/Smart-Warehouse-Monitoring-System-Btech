@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.*.local
+uploads/
+uploads/profiles/
+.DS_Store
+.vscode/
+.idea/
+*.log
+npm-debug.log*
+__pycache__/
+*.pyc

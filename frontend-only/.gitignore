@@ -1,0 +1,33 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Dependencies
+node_modules/
+dist/
+.DS_Store
+
+# Local env files
+.env
+.env.local
+.env.*.local
+
+# Editor directories
+.vscode/
+.idea/
+
+# Vite/Node build caches
+.vite/
+.cache/
+coverage/
+build/
+.parcel-cache/
+.turbo/
+pnpm-debug.log*

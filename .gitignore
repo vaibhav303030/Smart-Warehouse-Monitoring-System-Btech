@@ -1,0 +1,40 @@
+# Top-level gitignore for the project
+
+# Node / frontend
+node_modules/
+dist/
+build/
+.vite/
+.cache/
+
+# Local envs and secrets
+.env
+.env.*.local
+secrets.json
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS/editor
+.DS_Store
+.vscode/
+.idea/
+
+# Uploads and generated data
+/backend/uploads/
+/uploads/
+
+# Python / model artifacts
+aimodel/**/model_artifacts.json
+aimodel/**/onionwatch_ann.*
+*.h5
+*.keras
+*.pb
+*.tflite
+*.onnx
+
+# Misc
+*.sqlite

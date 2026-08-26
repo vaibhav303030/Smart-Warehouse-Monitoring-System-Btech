@@ -1,0 +1,15 @@
+# Model artifacts
+onionwatch_ann.keras
+model_artifacts.json
+*.h5
+*.keras
+*.pb
+*.tflite
+*.onnx
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Local envs
+.env
