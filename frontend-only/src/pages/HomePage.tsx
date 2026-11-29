@@ -3,6 +3,8 @@ import { Droplets, Thermometer, Wind, Activity, Clock, TrendingUp } from 'lucide
 import GaugeCard from '../components/GaugeCard';
 import { SensorReading } from '../lib/mockData';
 import { useTranslation } from 'react-i18next';
+import DeviceStatusIndicator from '../components/DeviceStatusIndicator';
+import { useDeviceStatus, type DeviceStatus } from '../hooks/useDeviceStatus';
 
 const API_URL = 'http://localhost:8080/api';
 interface Farmer {
@@ -10,6 +12,7 @@ interface Farmer {
 }
 export default function HomePage() {
   const { t, i18n } = useTranslation();
+  const deviceStatus = useDeviceStatus();
 
   // ── Step 1: Create variables to store data ──────────────────────────────
 const [readings, setReadings]     = useState<SensorReading[]>([]);
@@ -126,9 +129,9 @@ const [farmer, setFarmer]         = useState<Farmer | null>(null);
         </div>
         <div className="flex items-center gap-3">
           {/* Online badge */}
-          <div className="flex items-center gap-2 px-4 py-2 bg-green-50 rounded-xl">
-            <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse-slow" />
-            <span className="text-sm font-medium text-green-700">{t('dashboard.espOnline')}</span>
+          <div className="flex items-center gap-2 px-4 py-2 bg-white border border-stone-200 rounded-xl">
+            <span className="text-sm font-medium text-stone-700">ESP32</span>
+            <DeviceStatusIndicator status={deviceStatus.status} compact />
           </div>
           {/* Last reading time */}
           {latestReading && (
@@ -220,10 +223,14 @@ const [farmer, setFarmer]         = useState<Farmer | null>(null);
             <h3 className="text-sm font-semibold text-stone-700">{t('dashboard.system')}</h3>
           </div>
           <div className="space-y-3">
-            <StatusRow label={t('dashboard.node')}         value={t('common.connected')} isGreen={true} />
-            <StatusRow label={t('dashboard.moistureSensor')}    value={t('common.active')}    isGreen={true} />
-            <StatusRow label={t('dashboard.temperatureSensor')} value={t('common.active')}    isGreen={true} />
-            <StatusRow label={t('dashboard.gasSensor')}  value={t('common.active')}    isGreen={true} />
+            <StatusRow
+              label={t('dashboard.node')}
+              deviceStatus={deviceStatus.status}
+              hasError={deviceStatus.hasError}
+            />
+            <StatusRow label={t('dashboard.moistureSensor')} value={t('common.configured')} />
+            <StatusRow label={t('dashboard.temperatureSensor')} value={t('common.configured')} />
+            <StatusRow label={t('dashboard.gasSensor')} value={t('common.configured')} />
             <StatusRow label={t('dashboard.modelLink')}      value={t('common.online')}    isGreen={true} />
             <StatusRow
               label="Data Sync"
@@ -243,22 +250,26 @@ const [farmer, setFarmer]         = useState<Farmer | null>(null);
 // ─────────────────────────────────────────────────────────────────────────────
 interface StatusRowProps {
   label: string;
-  value: string;
-  isGreen: boolean;
+  value?: string;
+  isGreen?: boolean;
+  deviceStatus?: DeviceStatus;
+  hasError?: boolean;
 }
 
-function StatusRow({ label, value, isGreen }: StatusRowProps) {
+function StatusRow({ label, value, isGreen = false, deviceStatus, hasError = false }: StatusRowProps) {
   return (
     <div className="flex items-center justify-between py-2 border-b border-stone-100 last:border-0">
       <span className="text-sm text-stone-600">{label}</span>
-      <div className="flex items-center gap-2">
-        {isGreen && (
-          <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse-slow" />
-        )}
-        <span className={`text-sm font-semibold ${isGreen ? 'text-green-600' : 'text-stone-600'}`}>
-          {value}
-        </span>
-      </div>
+      {deviceStatus ? (
+        <DeviceStatusIndicator status={deviceStatus} hasError={hasError} compact />
+      ) : (
+        <div className="flex items-center gap-2">
+          {isGreen && <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse-slow" />}
+          <span className={`text-sm font-semibold ${isGreen ? 'text-green-600' : 'text-stone-600'}`}>
+            {value}
+          </span>
+        </div>
+      )}
     </div>
   );
 }

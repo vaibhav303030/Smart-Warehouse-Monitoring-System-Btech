@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react';
 import { MapPin, Phone, Mail, Sprout, Award, Calendar, Save, Tractor, Camera } from 'lucide-react';
 import { FarmerProfile } from '../lib/mockData';
 import { useTranslation } from 'react-i18next';
+import DeviceStatusIndicator from '../components/DeviceStatusIndicator';
+import { useDeviceStatus, type DeviceStatus } from '../hooks/useDeviceStatus';
 const API_BASE = "http://localhost:8080/api";
 
 function profilePhotoUrl(photoPath: string) {
@@ -10,6 +12,7 @@ function profilePhotoUrl(photoPath: string) {
 }
 export default function ProfilePage() {
   const { t, i18n } = useTranslation();
+  const deviceStatus = useDeviceStatus();
 
   const [farmer, setFarmer] = useState<FarmerProfile | null>(null);
   const [loading, setLoading] = useState(true);
@@ -232,10 +235,15 @@ export default function ProfilePage() {
       <div className="bg-white rounded-2xl border border-stone-200 p-6">
         <h3 className="text-sm font-semibold text-stone-700 mb-4">{t('profile.hardware')}</h3>
         <div className="space-y-2">
-          <DeviceRow name={t('profile.esp')}              status={t('common.connected')} />
-          <DeviceRow name={t('profile.soil')}  status={t('common.active')} />
-          <DeviceRow name={t('profile.dht')} status={t('common.active')} />
-          <DeviceRow name={t('profile.mq')}                    status={t('common.active')} />
+          <DeviceRow
+            name={t('profile.esp')}
+            status={t(`common.${deviceStatus.status}`)}
+            deviceStatus={deviceStatus.status}
+            hasError={deviceStatus.hasError}
+          />
+          <DeviceRow name={t('profile.soil')} status={t('common.configured')} />
+          <DeviceRow name={t('profile.dht')} status={t('common.configured')} />
+          <DeviceRow name={t('profile.mq')} status={t('common.configured')} />
           <DeviceRow name={t('profile.wifi')}                       status={t('profile.wifiStatus')} />
         </div>
       </div>
@@ -276,16 +284,22 @@ function Field({ label, icon, value, editing, onChange, type = 'text' }: FieldPr
 interface DeviceRowProps {
   name: string;
   status: string;
+  deviceStatus?: DeviceStatus;
+  hasError?: boolean;
 }
 
-function DeviceRow({ name, status }: DeviceRowProps) {
+function DeviceRow({ name, status, deviceStatus, hasError = false }: DeviceRowProps) {
   return (
     <div className="flex items-center justify-between py-2.5 border-b border-stone-100 last:border-0">
       <span className="text-sm text-stone-600">{name}</span>
-      <div className="flex items-center gap-2">
-        <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse-slow" />
-        <span className="text-sm font-medium text-green-600">{status}</span>
-      </div>
+      {deviceStatus ? (
+        <DeviceStatusIndicator status={deviceStatus} hasError={hasError} />
+      ) : (
+        <div className="flex items-center gap-2">
+          <div className="w-2 h-2 rounded-full bg-stone-400" />
+          <span className="text-sm font-medium text-stone-600">{status}</span>
+        </div>
+      )}
     </div>
   );
 }
