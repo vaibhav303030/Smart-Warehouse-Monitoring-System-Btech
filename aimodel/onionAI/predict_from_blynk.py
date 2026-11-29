@@ -17,6 +17,8 @@ Files needed in the same folder:
 """
 
 import os
+from pathlib import Path
+from dotenv import load_dotenv
 import json
 import numpy as np
 import requests
@@ -29,7 +31,28 @@ import mysql.connector
 # Config — same as blynkPoller.js. Put these in your environment instead of
 # hardcoding, e.g.:  set BLYNK_TOKEN=your_token_here   (Windows)
 # ---------------------------------------------------------------------------
-BLYNK_TOKEN = os.environ.get("BLYNK_TOKEN", "mlE1Ig9YvQOfKEA1OX3CSYsoLEzI7nF6")
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+load_dotenv(PROJECT_ROOT / "backend" / ".env")
+
+
+def require_env(name):
+    value = os.environ.get(name)
+    if not value or not value.strip():
+        raise RuntimeError(f"Missing required environment variable: {name}")
+    return value.strip()
+
+
+def database_port():
+    try:
+        port = int(require_env("DB_PORT"))
+    except ValueError as error:
+        raise RuntimeError("DB_PORT must be an integer.") from error
+    if not 1 <= port <= 65535:
+        raise RuntimeError("DB_PORT must be between 1 and 65535.")
+    return port
+
+
+BLYNK_TOKEN = require_env("BLYNK_TOKEN")
 BLYNK_BASE = "https://blynk.cloud/external/api/get"
 POLL_INTERVAL = 5
 
@@ -90,11 +113,11 @@ def predict(temp, humidity, moisture, gas):
 
 BATCH_ID = "BATCH-001"
 DB_CONFIG = {
-    "host": "localhost",
-    "user": "root",
-    "password": "Vaibhav@335",
-    "database": "onionwatch",
-    "port": 3306,
+    "host": require_env("DB_HOST"),
+    "user": require_env("DB_USER"),
+    "password": require_env("DB_PASSWORD"),
+    "database": require_env("DB_NAME"),
+    "port": database_port(),
 }
 
 def get_connection():
