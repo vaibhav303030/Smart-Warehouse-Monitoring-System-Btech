@@ -19,7 +19,7 @@ const pool = require('../db/connection');
 // ── Config ────────────────────────────────────────────────────────────────────
 // Put your token in .env as BLYNK_TOKEN=your_token_here
 // and your batch ID as BLYNK_BATCH_ID=BATCH-001
-const BLYNK_TOKEN    = process.env.BLYNK_TOKEN    || 'mlE1Ig9YvQOfKEA1OX3CSYsoLEzI7nF6';
+const BLYNK_TOKEN    = process.env.BLYNK_TOKEN;
 const BATCH_ID       = process.env.BLYNK_BATCH_ID || 'BATCH-001';
 const POLL_INTERVAL  = 5000; // milliseconds — matches ESP32 send interval
 const BLYNK_BASE     = 'https://blynk.cloud/external/api/get';
@@ -71,8 +71,13 @@ async function pollAndSave() {
 // Call this once from server.js after your DB connection is ready.
 // Returns the interval handle so you can stop it with clearInterval() if needed.
 function startBlynkPoller() {
+  if (!BLYNK_TOKEN) {
+    console.error('[Blynk] Poller not started: BLYNK_TOKEN is not configured');
+    return null;
+  }
+
   console.log(`[Blynk] Poller started — polling every ${POLL_INTERVAL / 1000}s`);
-  console.log(`[Blynk] Token: ${BLYNK_TOKEN.slice(0, 6)}... | Batch: ${BATCH_ID}`);
+  console.log(`[Blynk] Batch: ${BATCH_ID}`);
 
   // Run immediately on start, then every POLL_INTERVAL
   pollAndSave();
