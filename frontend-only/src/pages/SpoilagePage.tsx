@@ -70,7 +70,7 @@ export default function SpoilagePage() {
     const predictions = json.data || [];
 
     if (predictions.length > 0) {
-      setPrediction(predictions[0]); // latest prediction
+      setPrediction(predictions[predictions.length - 1]);
 
       setHistory(
         predictions.map((prediction: SpoilagePrediction) => ({
@@ -195,7 +195,7 @@ export default function SpoilagePage() {
               <TrendingDown className="w-5 h-5 text-stone-500" />
               <span className="text-xs font-semibold uppercase tracking-wide text-stone-500">{t('spoilage.probability')}</span>
             </div>
-            <p className="text-2xl font-bold text-stone-800">{(pred.spoilage_probability * 100).toFixed(0)}%</p>
+            <p className="text-2xl font-bold text-stone-800">{(pred.spoilage_probability * 10).toFixed(0)}%</p>
             <div className="mt-2 w-full h-2 bg-stone-200 rounded-full overflow-hidden">
               <div
                 className="h-full rounded-full bg-gradient-to-r from-amber-400 to-red-500 transition-all duration-700"
@@ -243,7 +243,9 @@ export default function SpoilagePage() {
               <Lightbulb className="w-5 h-5 text-green-600" />
               <h4 className="text-sm font-semibold text-green-800">{t('spoilage.recommendation')}</h4>
             </div>
-            <p className="text-sm text-green-700 leading-relaxed">{pred.recommendation}</p>
+            <p className="text-sm text-green-700 leading-relaxed">
+              {pred.recommendation?.trim() || t('spoilage.recommendationUnavailable')}
+            </p>
           </div>
         </div>
       </div>
