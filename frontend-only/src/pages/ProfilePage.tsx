@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react';
 import { MapPin, Phone, Mail, Sprout, Award, Calendar, Save, Tractor, Camera } from 'lucide-react';
 import { FarmerProfile } from '../lib/mockData';
 import { useTranslation } from 'react-i18next';
+import DeviceStatusIndicator from '../components/DeviceStatusIndicator';
+import { useDeviceStatus } from '../lib/useDeviceStatus';
 const API_BASE = "http://localhost:8080/api";
 
 function profilePhotoUrl(photoPath: string) {
@@ -10,6 +12,7 @@ function profilePhotoUrl(photoPath: string) {
 }
 export default function ProfilePage() {
   const { t, i18n } = useTranslation();
+  const deviceStatus = useDeviceStatus();
 
   const [farmer, setFarmer] = useState<FarmerProfile | null>(null);
   const [loading, setLoading] = useState(true);
@@ -232,7 +235,14 @@ export default function ProfilePage() {
       <div className="bg-white rounded-2xl border border-stone-200 p-6">
         <h3 className="text-sm font-semibold text-stone-700 mb-4">{t('profile.hardware')}</h3>
         <div className="space-y-2">
-          <DeviceRow name={t('profile.esp')}              status={t('common.connected')} />
+          <div className="flex items-center justify-between border-b border-stone-100 py-2.5">
+            <span className="text-sm text-stone-600">{t('profile.esp')}</span>
+            <DeviceStatusIndicator
+              status={deviceStatus.status}
+              hasError={deviceStatus.hasError}
+              compact
+            />
+          </div>
           <DeviceRow name={t('profile.soil')}  status={t('common.active')} />
           <DeviceRow name={t('profile.dht')} status={t('common.active')} />
           <DeviceRow name={t('profile.mq')}                    status={t('common.active')} />

@@ -3,6 +3,8 @@ import { Droplets, Thermometer, Wind, Activity, Clock, TrendingUp } from 'lucide
 import GaugeCard from '../components/GaugeCard';
 import { SensorReading } from '../lib/mockData';
 import { useTranslation } from 'react-i18next';
+import DeviceStatusIndicator from '../components/DeviceStatusIndicator';
+import { useDeviceStatus } from '../lib/useDeviceStatus';
 
 const API_URL = 'http://localhost:8080/api';
 interface Farmer {
@@ -10,6 +12,7 @@ interface Farmer {
 }
 export default function HomePage() {
   const { t, i18n } = useTranslation();
+  const deviceStatus = useDeviceStatus();
 
   // ── Step 1: Create variables to store data ──────────────────────────────
 const [readings, setReadings]     = useState<SensorReading[]>([]);
@@ -125,10 +128,13 @@ const [farmer, setFarmer]         = useState<Farmer | null>(null);
           </p>
         </div>
         <div className="flex items-center gap-3">
-          {/* Online badge */}
-          <div className="flex items-center gap-2 px-4 py-2 bg-green-50 rounded-xl">
-            <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse-slow" />
-            <span className="text-sm font-medium text-green-700">{t('dashboard.espOnline')}</span>
+          <div className="flex items-center gap-3 rounded-xl bg-stone-50 px-4 py-2">
+            <span className="text-sm font-medium text-stone-700">{t('dashboard.node')}</span>
+            <DeviceStatusIndicator
+              status={deviceStatus.status}
+              hasError={deviceStatus.hasError}
+              compact
+            />
           </div>
           {/* Last reading time */}
           {latestReading && (
@@ -220,7 +226,14 @@ const [farmer, setFarmer]         = useState<Farmer | null>(null);
             <h3 className="text-sm font-semibold text-stone-700">{t('dashboard.system')}</h3>
           </div>
           <div className="space-y-3">
-            <StatusRow label={t('dashboard.node')}         value={t('common.connected')} isGreen={true} />
+            <div className="flex items-center justify-between border-b border-stone-100 py-2">
+              <span className="text-sm text-stone-600">{t('dashboard.node')}</span>
+              <DeviceStatusIndicator
+                status={deviceStatus.status}
+                hasError={deviceStatus.hasError}
+                compact
+              />
+            </div>
             <StatusRow label={t('dashboard.moistureSensor')}    value={t('common.active')}    isGreen={true} />
             <StatusRow label={t('dashboard.temperatureSensor')} value={t('common.active')}    isGreen={true} />
             <StatusRow label={t('dashboard.gasSensor')}  value={t('common.active')}    isGreen={true} />
