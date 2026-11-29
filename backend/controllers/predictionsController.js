@@ -11,14 +11,17 @@ const getPredictions = async (req, res) => {
   try {
     const [rows] = await pool.query(`
       SELECT
+        id,
         reading_id,
         batch_id,
         predicted_shelf_life_days,
         spoilage_risk_level,
         CAST(spoilage_probability AS FLOAT) AS spoilage_probability,
-        CAST(confidence_score     AS FLOAT) AS confidence_score
+        CAST(confidence_score AS FLOAT) AS confidence_score,
+        recommendation,
+        created_at
       FROM spoilage_predictions
-      
+      ORDER BY created_at DESC
       LIMIT 12
     `);
 
@@ -43,13 +46,17 @@ const getLatestPrediction = async (req, res) => {
   try {
    const [rows] = await pool.query(`
     SELECT
+      id,
         reading_id,
         batch_id,
         predicted_shelf_life_days,
         spoilage_risk_level,
         CAST(spoilage_probability AS FLOAT) AS spoilage_probability,
-        CAST(confidence_score AS FLOAT) AS confidence_score
+      CAST(confidence_score AS FLOAT) AS confidence_score,
+      recommendation,
+      created_at
     FROM spoilage_predictions
+    ORDER BY created_at DESC
     LIMIT 1
 `);
 
