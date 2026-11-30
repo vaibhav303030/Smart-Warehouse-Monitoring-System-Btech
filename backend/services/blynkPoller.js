@@ -15,6 +15,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 const pool = require('../db/connection');
+const { getHardwareConnectionStatus } = require('./blynkDeviceStatus');
 
 // ── Config ────────────────────────────────────────────────────────────────────
 // Put your token in .env as BLYNK_TOKEN=your_token_here
@@ -38,6 +39,13 @@ async function fetchPin(pin) {
 // ── Main poll function ────────────────────────────────────────────────────────
 async function pollAndSave() {
   try {
+    const isOnline = await getHardwareConnectionStatus();
+
+    if (!isOnline) {
+      console.log('[Blynk] ESP32 offline — readings are not fetched or stored');
+      return;
+    }
+
     // 1. Fetch all 4 sensor pins from Blynk in parallel
     const [temperature, humidity, moisture, gas] = await Promise.all([
       fetchPin('V0'),  // temperature_celsius

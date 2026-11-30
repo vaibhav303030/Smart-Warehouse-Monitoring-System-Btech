@@ -1,7 +1,7 @@
 {
   "language": "भाषा",
   "languages": { "en": "इंग्रजी", "hi": "हिंदी", "mr": "मराठी" },
-  "nav": { "home": "मुख्यपृष्ठ", "spoilage": "नासाडीचा अंदाज", "alerts": "सूचना", "history": "इतिहास आलेख", "profile": "शेतकरी प्रोफाइल" },
+  "nav": { "home": "मुख्यपृष्ठ", "spoilage": "नासाडीचा अंदाज", "alerts": "सूचना", "history": "इतिहास आलेख", "market": "बाजारभाव", "profile": "शेतकरी प्रोफाइल" },
   "brand": { "tagline": "स्मार्ट वेअरहाऊस AI" },
   "common": { "loading": "लोड होत आहे...", "tryAgain": "पुन्हा प्रयत्न करा", "cancel": "रद्द करा", "save": "जतन करा", "edit": "प्रोफाइल संपादित करा", "saving": "जतन होत आहे...", "active": "सक्रिय", "connected": "जोडलेले", "online": "ऑनलाइन", "offline": "ऑफलाइन", "checking": "तपासत आहे", "unknown": "अज्ञात", "normal": "सामान्य", "elevated": "वाढलेले", "noData": "डेटा उपलब्ध नाही", "email": "ईमेल", "password": "पासवर्ड", "logout": "बाहेर पडा", "confirmLogout": "बाहेर पडण्याची पुष्टी", "logoutQuestion": "तुम्हाला बाहेर पडायचे आहे का?", "yesLogout": "होय, बाहेर पडा", "days": "दिवस", "daysRemaining": "दिवस शिल्लक", "risk": "धोका", "confidence": "विश्वास", "moisture": "ओलावा", "temperature": "तापमान", "gas": "वायू", "humidity": "आर्द्रता", "batch": "बॅच", "model": "मॉडेल" },
   "auth": { "login": "लॉग इन", "loggingIn": "लॉग इन होत आहे...", "createAccount": "तुमचे खाते तयार करा", "creatingAccount": "खाते तयार होत आहे...", "alreadyAccount": "आधीच खाते आहे?", "dontHaveAccount": "खाते नाही?", "createOne": "खाते तयार करा", "loginFailed": "लॉगिन अयशस्वी", "registrationFailed": "नोंदणी अयशस्वी", "passwordMin": "पासवर्ड (किमान 8 अक्षरे)", "fullName": "पूर्ण नाव", "farmName": "शेताचे नाव", "location": "ठिकाण", "phone": "फोन", "farmSize": "शेताचे क्षेत्रफळ (एकर)", "experience": "अनुभवाची वर्षे" },

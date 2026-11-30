@@ -14,6 +14,7 @@ const predictionsRoutes = require('./routes/predictions');
 const authRoutes = require('./routes/authRoutes');  
 const profileRoutes = require('./routes/profile');
 const deviceRoutes = require('./routes/device');
+const marketPriceRoutes = require('./routes/marketPrices');
          // NEW
 
 // ── Import Blynk poller ───────────────────────────────────────────────────────
@@ -46,6 +47,7 @@ app.use('/api/predictions', predictionsRoutes);
 app.use('/api/auth', authRoutes);     // <-- NEW
 app.use('/api/profile', profileRoutes);
 app.use('/api/device', deviceRoutes);
+app.use('/api/market-prices', marketPriceRoutes);
                     // NEW
 
 // ── 404 handler ───────────────────────────────────────────────────────────────

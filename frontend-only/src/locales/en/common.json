@@ -1,7 +1,7 @@
 {
   "language": "Language",
   "languages": { "en": "English", "hi": "Hindi", "mr": "Marathi" },
-  "nav": { "home": "Home", "spoilage": "Spoilage", "alerts": "Alerts", "history": "History Charts", "profile": "Farmer Profile" },
+  "nav": { "home": "Home", "spoilage": "Spoilage", "alerts": "Alerts", "history": "History Charts", "market": "Market Price", "profile": "Farmer Profile" },
   "brand": { "tagline": "Smart Warehouse AI" },
   "common": { "loading": "Loading...", "tryAgain": "Try Again", "cancel": "Cancel", "save": "Save", "edit": "Edit Profile", "saving": "Saving...", "active": "Active", "connected": "Connected", "online": "Online", "offline": "Offline", "checking": "Checking", "unknown": "Unknown", "normal": "Normal", "elevated": "Elevated", "noData": "No data available", "email": "Email", "password": "Password", "logout": "Logout", "confirmLogout": "Confirm Logout", "logoutQuestion": "Are you sure you want to logout?", "yesLogout": "Yes, Logout", "days": "days", "daysRemaining": "days remaining", "risk": "RISK", "confidence": "Confidence", "moisture": "Moisture", "temperature": "Temperature", "gas": "Gas", "humidity": "Humidity", "batch": "Batch", "model": "Model" },
   "auth": { "login": "Log In", "loggingIn": "Logging in...", "createAccount": "Create Your Account", "creatingAccount": "Creating account...", "alreadyAccount": "Already have an account?", "dontHaveAccount": "Don't have an account?", "createOne": "Create one", "loginFailed": "Login failed", "registrationFailed": "Registration failed", "passwordMin": "Password (min 8 characters)", "fullName": "Full Name", "farmName": "Farm Name", "location": "Location", "phone": "Phone", "farmSize": "Farm Size (acres)", "experience": "Years of Experience" },

@@ -7,6 +7,7 @@ import HistoryPage from './pages/HistoryPage';
 import ProfilePage from './pages/ProfilePage';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
+import MarketPricePage from './pages/MarketPricePage';
 import type { Alert } from './lib/mockData';
 import { useTranslation } from 'react-i18next';
 import LanguageSelector from './components/LanguageSelector';
@@ -128,6 +129,8 @@ useEffect(() => {
         return <AlertsPage alerts={alerts} setAlerts={setAlerts} />;
       case 'history':
         return <HistoryPage />;
+      case 'market':
+        return <MarketPricePage />;
       case 'profile':
         return <ProfilePage />;
       default:

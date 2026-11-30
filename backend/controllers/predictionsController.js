@@ -4,6 +4,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 const pool = require('../db/connection');
+const { getHardwareConnectionStatus } = require('../services/blynkDeviceStatus');
 
 // GET /api/predictions
 // Returns the latest 12 spoilage predictions with their linked sensor reading data
@@ -11,7 +12,7 @@ const getPredictions = async (req, res) => {
   try {
     const [rows] = await pool.query(`
       SELECT
-        id,
+    
         reading_id,
         batch_id,
         predicted_shelf_life_days,
@@ -46,7 +47,7 @@ const getLatestPrediction = async (req, res) => {
   try {
    const [rows] = await pool.query(`
     SELECT
-      id,
+      
         reading_id,
         batch_id,
         predicted_shelf_life_days,
@@ -100,6 +101,15 @@ const createPrediction = async (req, res) => {
       return res.status(400).json({
         success: false,
         message: 'spoilage_risk_level must be LOW, MEDIUM, or HIGH',
+      });
+    }
+
+    // Check if the device is online
+    const isOnline = await getHardwareConnectionStatus();
+    if (!isOnline) {
+      return res.status(503).json({
+        success: false,
+        message: 'ESP32 is offline; prediction was not stored',
       });
     }
 

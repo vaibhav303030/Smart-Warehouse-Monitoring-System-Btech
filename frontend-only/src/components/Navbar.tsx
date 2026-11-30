@@ -1,9 +1,9 @@
-import { Home, AlertTriangle, LineChart, Sprout, ShieldAlert } from 'lucide-react';
+import { Home, AlertTriangle, LineChart, Sprout, ShieldAlert, Store } from 'lucide-react';
 import { useState } from "react";
 import { useTranslation } from 'react-i18next';
 import LanguageSelector from './LanguageSelector';
 
-export type PageKey = 'home' | 'spoilage' | 'alerts' | 'history' | 'profile';
+export type PageKey = 'home' | 'spoilage' | 'alerts' | 'history' | 'market' | 'profile';
 
 
 
@@ -34,6 +34,7 @@ const navItems: { key: PageKey; translationKey: string; icon: typeof Home }[] = 
   { key: 'spoilage', translationKey: 'nav.spoilage', icon: Sprout },
   { key: 'alerts', translationKey: 'nav.alerts', icon: AlertTriangle },
   { key: 'history', translationKey: 'nav.history', icon: LineChart },
+  { key: 'market', translationKey: 'nav.market', icon: Store },
   { key: 'profile', translationKey: 'nav.profile', icon: ShieldAlert },
 ];
 

@@ -58,6 +58,7 @@ def database_port():
 
 BLYNK_TOKEN = require_env("BLYNK_TOKEN")
 BLYNK_BASE = "https://blynk.cloud/external/api/get"
+BLYNK_STATUS_URL = "https://blynk.cloud/external/api/isHardwareConnected"
 POLL_INTERVAL = 5
 
 PIN_MAP = {
@@ -221,6 +222,17 @@ def save_prediction(readings, result):
 # ---------------------------------------------------------------------------
 def poll_and_predict():
     try:
+        status_response = requests.get(
+            BLYNK_STATUS_URL,
+            params={"token": BLYNK_TOKEN},
+            timeout=10,
+        )
+        status_response.raise_for_status()
+
+        if status_response.text.strip().lower() != "true":
+            print("[Live] ESP32 offline — readings and predictions are not fetched or stored")
+            return None
+
         readings = fetch_live_readings()
         result = predict(**readings)
         save_prediction(readings, result)
